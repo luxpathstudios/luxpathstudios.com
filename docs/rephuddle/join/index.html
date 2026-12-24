@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join your team on RepHuddle</title>
+<meta name="description" content="The shared calendar for your team’s cases, coverage and accounts.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Join your team on RepHuddle">
+<meta property="og:description" content="The shared calendar for your team’s cases, coverage and accounts.">
+<meta property="og:image" content="https://luxpathstudios.com/rephuddle/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://luxpathstudios.com/rephuddle/join/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/rephuddle.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f4f5f8; --card: #fff; --ink: #14161c; --sub: #5c6070; --blue: #2b45e0; --line: #e3e5ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1116; --card: #1b1e26; --ink: #f2f3f7; --sub: #a4a9b8; --link: #9dabff; --line: #2c303b; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.5 -apple-system, system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  main { max-width: 440px; margin: 0 auto; padding: 44px 20px 48px; text-align: center; }
+  .icon { width: 84px; height: 84px; border-radius: 19px; }
+  h1 { font-size: 27px; line-height: 1.2; letter-spacing: -0.4px; margin: 18px 0 8px; }
+  p { color: var(--sub); margin: 0 0 22px; }
+  .card { background: var(--card); border-radius: 16px; padding: 18px; margin: 0 0 14px; text-align: left; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card p { font-size: 15px; margin: 0 0 14px; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 14px; padding: 14px; background: var(--blue); color: #fff; }
+  .soft { background: transparent; color: var(--link, var(--blue)); border: 1.5px solid var(--line); }
+  .card .code { color: var(--ink); font-size: 32px; font-weight: 800; letter-spacing: 4px; text-align: center; margin: 0; user-select: all; -webkit-user-select: all; }
+  .small { font-size: 14px; }
+  a { color: var(--link, var(--blue)); }
+  a.btn:not(.soft) { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<img class="icon" src="/images/rephuddle.png" alt="RepHuddle">
+<h1>Join your team on RepHuddle</h1>
+<p>Your team’s cases, coverage and accounts in one shared calendar.</p>
+<div class="card">
+  <h2>1. Get the app</h2>
+  <p>For iPhone and iPad.</p>
+  <a class="btn" href="../get/">Get RepHuddle</a>
+</div>
+<div class="card">
+  <h2>2. Come back and join</h2>
+  <p>Once it’s installed, tap your invite link again, or this button.</p>
+  <a class="btn soft" id="open" href="rephuddle://join">Open RepHuddle and join</a>
+</div>
+<div class="card" id="codeCard" hidden>
+  <h2>Your team code</h2>
+  <p>If the app ever asks, type this under Join a team.</p>
+  <p class="code" id="code"></p>
+</div>
+<p class="small"><a href="../support/">Need help?</a></p>
+<script>
+// The code sits after the # in the link. It stays on this phone: it isn't sent to this website or saved.
+function show() {
+  var code = decodeURIComponent(location.hash.slice(1).replace(/%(?![0-9a-f]{2})/gi, '')).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  document.getElementById('codeCard').hidden = !code;
+  document.getElementById('code').textContent = code;
+  document.getElementById('open').href = 'rephuddle://join' + (code ? '?code=' + code : '');
+}
+show();
+addEventListener('hashchange', show);
+</script>
+</main>
+</body>
+</html>

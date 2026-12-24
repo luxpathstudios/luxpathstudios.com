@@ -574,6 +574,9 @@ fs.writeFileSync(path.join(out, 'legal', 'index.html'), page({
 }));
 pageCount++;
 
+// RepHuddle's invite and download pages, and the file that lets its invite links open the app: copied as they are.
+fs.cpSync(path.join(docs, 'Rep Calendar App', 'site', 'as-is'), out, { recursive: true });
+
 // For search engines: what to read, and the list of pages.
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

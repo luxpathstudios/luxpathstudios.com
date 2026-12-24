@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9L2LASP39W.com.phenninger.rephuddle"],
+        "components": [{ "/": "/rephuddle/join/*", "comment": "RepHuddle team invites" }, { "/": "/rephuddle/join" }]
+      }
+    ]
+  }
+}

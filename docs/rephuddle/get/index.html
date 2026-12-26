@@ -14,7 +14,6 @@
 <meta property="og:url" content="https://luxpathstudios.com/rephuddle/get/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/rephuddle.png">
-<noscript><meta http-equiv="refresh" content="0; url=https://testflight.apple.com/join/FEN3ZKES"></noscript>
 <style>
   :root { color-scheme: light dark; --bg: #f4f5f8; --card: #fff; --ink: #14161c; --sub: #5c6070; --blue: #2b45e0; --line: #e3e5ec; }
   @media (prefers-color-scheme: dark) { :root { --bg: #0f1116; --card: #1b1e26; --ink: #f2f3f7; --sub: #a4a9b8; --link: #9dabff; --line: #2c303b; } }
@@ -39,13 +38,28 @@
 <main>
 <img class="icon" src="/images/rephuddle.png" alt="RepHuddle">
 <h1>RepHuddle</h1>
+<div id="testing">
+<p>RepHuddle is in private testing with a small group of reps. It’s coming to the App Store.</p>
+<div class="card">
+  <h2>Were you invited to test?</h2>
+  <p style="margin: 0">Look for an email from TestFlight, Apple’s app for trying new apps. Open it on your iPhone or iPad and follow the steps to install RepHuddle. Can’t find it? Ask the person who invited you.</p>
+</div>
+<p class="small"><a href="../support/">Need help?</a></p>
+</div>
+<div id="download" hidden>
 <p>Taking you to the download…</p>
-<a class="btn" href="https://testflight.apple.com/join/FEN3ZKES">Get RepHuddle</a>
+<a class="btn" id="get" href="#">Get RepHuddle</a>
+</div>
 <script>
-// Where everyone is sent to get the app. At launch: https://apps.apple.com/app/id6849245949
-// (and the same address in the button above and the noscript line at the top).
-const GET = 'https://testflight.apple.com/join/FEN3ZKES';
-location.replace(GET);
+// Empty: the private testing words above. At launch, put https://apps.apple.com/app/id6849245949
+// between the quotes, and everyone who opens this page goes straight to the App Store.
+const GET = '';
+if (GET) {
+  document.getElementById('testing').hidden = true;
+  document.getElementById('download').hidden = false;
+  document.getElementById('get').href = GET;
+  location.replace(GET);
+}
 </script>
 </main>
 </body>

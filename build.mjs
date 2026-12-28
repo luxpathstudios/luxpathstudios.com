@@ -62,11 +62,12 @@ const CATEGORIES = [
       {
         slug: 'gospel-seed', name: 'Gospel Seed', status: SOON,
         line: 'Everything Jesus said and did, in short lessons of about four minutes, through all four Gospels.',
-        draft: path.join(docs, 'Gospel Seed', 'docs', 'Privacy policy and support — draft.md'),
+        draft: path.join(docs, 'Gospel Seed', 'docs', 'Privacy policy and support — draft.md'), published: 'December 2026',
+        note: 'Gospel Seed is free, with no ads and no accounts. It is still in development, so its features, look and platforms may change before release.',
         icon: path.join(docs, 'Gospel Seed', 'assets', 'images', 'icon.png'),
         color: '#5B4B8A', dark: '#B8A9E3',
-        // Left off the live page on purpose (owner, December 2026).
-        omit: [/^If you add the Gospel Seed widget.*$/m],
+        // Left off the live page on purpose (owner, December 2026); the church form until its inbox is set in the app.
+        omit: [/^If you add the Gospel Seed widget.*$/m, /^- \*\(add when the church's inbox is set\)\*.*\n/m],
       },
       {
         slug: 'scripture-shelf', name: 'Scripture Shelf', status: SOON,
@@ -305,7 +306,7 @@ ${iconHtml(app, 120, `../images/${app.slug}.png?v=${app.v}`)}
 <p class="links">${extras.buttons}${kinds.map((k) => `<a href="${k}/">${SHORT[k]}</a>`).join('')}</p>
 </div>
 </section>
-${extras.body}${app.stores ? '' : `\n<p class="note">${esc(app.name)} is still in development, so its features, look, price and platforms may change before release.</p>`}`,
+${extras.body}${app.stores ? '' : `\n<p class="note">${esc(app.note ?? `${app.name} is still in development, so its features, look, price and platforms may change before release.`)}</p>`}`,
       color: app.color, dark: app.dark, depth: 1, at: `${app.slug}/`,
     }),
   );

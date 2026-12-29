@@ -28,7 +28,7 @@
 <main>
 <p class="crumbs"><a href="../../">Home</a> › <a href="../">RepHuddle</a> › <a href="../privacy/">Privacy policy</a> · <a href="../support/">Support</a></p>
 <h1>RepHuddle Privacy Policy</h1>
-<p class="crumbs">Last updated December 23, 2026</p>
+<p class="crumbs">Last updated December 29, 2026</p>
 
 <p>RepHuddle is a shared calendar for teams of medical device sales reps. This page explains what the app keeps, who can see it, and what it never does. In short: your team's information is used to run your team's calendar. The one thing that can help other teams is the meaning of a general medical term, never your team's own information, and you can turn that off. We don't sell it, we don't show ads, and we never want patient information in the app.</p>
 
@@ -38,6 +38,7 @@
   <li><strong>Your name and phone number:</strong> the name your team sees and, if you add it, your phone number, so teammates can call or text you.</li>
   <li><strong>Your team's information:</strong> what your team adds, such as cases and other calendar events, accounts and their arrival details and door codes, doctors and their preferences, to-dos, notes, team chat, heads-ups, photos and visit summaries. Everyone on your team can see it, because that is the point of a shared calendar.</li>
   <li><strong>Alerts:</strong> if you allow notifications, a token that lets us send alerts to your phone, your time zone (so reminders arrive at sensible hours), the time you want your morning brief, whether you want a reminder before your cases, and which kinds of alerts you turned off.</li>
+  <li><strong>Your base address, if you add one:</strong> the place you usually start your day, used to work out your drives. Your teammates can't see it. It is described under Drive times below.</li>
   <li><strong>Settings on your device:</strong> choices like how the calendar opens stay on your phone or iPad only.</li>
   <li><strong>Just me:</strong> if you use RepHuddle on your own without a team, your calendar is kept only on your phone or iPad. What you say, type or show to Huddle AI is still sent as described below.</li>
 </ul>
@@ -53,6 +54,15 @@
 <p><strong>Team chat:</strong> messages in team chat are also sent to Claude, with your team's upcoming events, accounts and doctors, so the app can offer to put a case or a change on the calendar. Nothing is added unless someone taps to add it.</p>
 <p>When a doctor's name isn't on your team's list yet, Huddle AI looks it up, with the account's city and state, in the public US doctor registry (NPPES, run by the U.S. Centers for Medicare &amp; Medicaid Services) and, if needed, on the web, so it can offer the right spelling. The app also searches that registry directly from your phone when you look up a doctor, hospital or clinic. When a teammate fixes a name Huddle AI got wrong, the fix is kept for your team so it's right next time; you can remove one in Settings.</p>
 <p><strong>Learning medical words for everyone:</strong> when someone explains a general medical or device term to Huddle AI (for example, that "THR" means "total hip"), RepHuddle may suggest just that term and its meaning for all teams. Your team is counted once, so we can see that several teams mean the same thing, and we review each term before anyone else gets it. Names, places, door codes, calendar details and what you said are never part of this. You can turn it off on each phone in Settings, under Words and sounds.</p>
+<h2>Drive times and stops on the way</h2>
+<p>On iPhone and iPad, RepHuddle can show how long the drive to your next event takes, and can find a stop on the way when you ask Huddle AI for one (for example, coffee before a case). Both are optional, and Drive times is off until you turn it on.</p>
+<ul>
+  <li><strong>Your base address</strong> can be your home, your office or any place you like, and you can leave it empty. It is kept on your phone and with your own sign-in (stored by Supabase), so it is there when you change phones. If you tick <strong>Keep my address only on this phone</strong>, it is not kept with your sign-in. Your teammates can't see it, and it is not sent to Huddle AI. You can change or clear it any time in your profile.</li>
+  <li><strong>Apple Maps</strong> works out the drives and finds the stops. Your phone sends Apple the addresses the drive is between (your base address or your event's address, and where you're going), the time of the drive, and the name of the stop you asked for. Your name and what the event is about are not sent.</li>
+  <li><strong>Your location:</strong> RepHuddle does not ask for or use your phone's location. It only uses your base address and the addresses on your team's accounts and events.</li>
+  <li><strong>A stop you save</strong> goes on the calendar like any other event, so your team can see the place and the time.</li>
+</ul>
+
 <h2>Forwarded emails</h2>
 <p>If you forward an email to RepHuddle's address, it is received by Resend and kept for you until your app picks it up, then sorted by Huddle AI for you to confirm. Only emails from the address you sign in with are kept; others are ignored.</p>
 
@@ -73,12 +83,13 @@
   <li><strong>Deepgram</strong> turns recordings of what you say into text.</li>
   <li><strong>Expo, Apple and Google</strong> deliver push alerts.</li>
   <li><strong>Resend</strong> sends sign-in code emails and receives emails you forward to RepHuddle.</li>
+  <li><strong>Apple Maps</strong> works out drive times and finds stops from the addresses described above.</li>
   <li><strong>The NPPES doctor registry</strong> is searched for the names of doctors, hospitals and clinics.</li>
 </ul>
 <p>We don't sell your information or share it for advertising. We'd only disclose it if the law requires us to.</p>
 
 <h2>Deleting your information</h2>
-<p>You can delete your account any time in the app: tap your initials (top right), then <strong>Help and account</strong>, then <strong>Delete account</strong>. That removes your sign-in, your place on the team, your phone number, your alert tokens, your calendar link and your usage records. Your upcoming cases open up for your team to cover. What you added to your team, such as cases, notes, chat messages, photos and account details, stays with the team, and your first name can still appear there, because your teammates rely on it; a team's members can remove it. To have a whole team's information deleted, email us from the address you sign in with.</p>
+<p>You can delete your account any time in the app: tap your initials (top right), then <strong>Help and account</strong>, then <strong>Delete account</strong>. That removes your sign-in, your place on the team, your phone number, your base address, your alert tokens, your calendar link and your usage records. Your upcoming cases open up for your team to cover. What you added to your team, such as cases, notes, chat messages, photos and account details, stays with the team, and your first name can still appear there, because your teammates rely on it; a team's members can remove it. To have a whole team's information deleted, email us from the address you sign in with.</p>
 
 <h2>Security</h2>
 <p>Information travels over encrypted connections, and each team's information can only be read by people signed in to that team.</p>

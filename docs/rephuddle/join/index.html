@@ -37,8 +37,8 @@
 <body>
 <main>
 <img class="icon" src="/images/rephuddle.png" alt="RepHuddle">
-<h1>Join your team on RepHuddle</h1>
-<p>Your team’s cases, coverage and accounts in one shared calendar.</p>
+<h1 id="title">Join your team on RepHuddle</h1>
+<p id="lead">Your team’s cases, coverage and accounts in one shared calendar.</p>
 <div class="card">
   <h2>1. Get the app</h2>
   <p>For iPhone and iPad.</p>
@@ -56,12 +56,24 @@
 </div>
 <p class="small"><a href="../support/">Need help?</a></p>
 <script>
-// The code sits after the # in the link. It stays on this phone: it isn't sent to this website or saved.
+// The code and the names sit after the # in the link. They stay on this phone: they aren't sent to this website or saved.
 function show() {
-  var code = decodeURIComponent(location.hash.slice(1).replace(/%(?![0-9a-f]{2})/gi, '')).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  var parts = location.hash.slice(1).split('&');
+  var read = function (s) { try { return decodeURIComponent(s); } catch (e) { return ''; } };
+  var code = read(parts[0]).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  // Who sent it (by), their team, and how many are on it (n). Shown as plain words only.
+  var from = {};
+  parts.slice(1).forEach(function (x) {
+    var m = x.match(/^(by|team|n)=(.*)$/);
+    if (m) from[m[1]] = read(m[2]).replace(/\s+/g, ' ').trim().slice(0, 40);
+  });
+  var named = from.by && from.team;
+  var others = /^[0-9]{1,3}$/.test(from.n || '') ? Number(from.n) - 1 : 0;
+  document.getElementById('title').textContent = named ? from.by + ' invited you to ' + from.team : 'Join your team on RepHuddle';
+  document.getElementById('lead').textContent = (named && others > 0 ? from.by + ' and ' + others + (others === 1 ? ' other is' : ' others are') + ' already there. ' : '') + 'Your team’s cases, coverage and accounts in one shared calendar.';
   document.getElementById('codeCard').hidden = !code;
   document.getElementById('code').textContent = code;
-  document.getElementById('open').href = 'rephuddle://join' + (code ? '?code=' + code : '');
+  document.getElementById('open').href = 'rephuddle://join' + (code ? '?code=' + code + (named ? '&by=' + encodeURIComponent(from.by) + '&team=' + encodeURIComponent(from.team) + (others > 0 ? '&n=' + from.n : '') : '') : '');
 }
 show();
 addEventListener('hashchange', show);
